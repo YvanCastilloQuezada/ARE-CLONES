@@ -26,7 +26,7 @@ rules = [
 ("ENGINES_INTEGRATIONS",r"engine|motor|adapter|integration|plugin|external|occt|manifold|openvdb|solver","engine/adapter/plugin/solver"),
 ("WEBAR_GEO_VISUALIZATION",r"webar|geospatial|location|leaflet|map|renderer|visualiz|scene|viewer|\bar\b","webar/geospatial/map/viewer"),
 ("STANDARDS_EVIDENCE",r"standard|norm|regulat|sisne|evidence|audit|test|validat|freeze","standards/audit/test/evidence"),
-("ARE_RECOVERY_GIT",r"are|clone|recover|rescue|backup|git|branch|ref|manifest|ingest|inventor","are/clone/recovery/git/inventory"),
+("ARE_RECOVERY_GIT",r"(?:^|[/_.-])are(?:$|[/_.-])|clone|recover|rescue|backup|git|branch|ref|manifest|ingest|inventor","are/clone/recovery/git/inventory"),
 ]
 outbase=Path.home()/"ARE-INGEST-REPORTS"
 stamp=datetime.datetime.now(datetime.timezone.utc).strftime("%Y%m%dT%H%M%SZ")
@@ -56,7 +56,7 @@ with csvpath.open("w",newline="",encoding="utf-8") as f:
         untracked=[]
         if git_ok:
             up=subprocess.run(["git","-C",root,"ls-files","--others","--exclude-standard","-z"],capture_output=True)
-            untracked=[x.decode("utf-8","replace") for x in up.stdout.split(b"\\0") if x]
+            untracked=[x.decode("utf-8","replace") for x in up.stdout.split(b"\0") if x]
         candidates=[(rel,"tracked" if git_ok else "filesystem") for rel in paths]
         candidates.extend((rel,"untracked") for rel in untracked)
         for rel,initial_status in candidates:
