@@ -31,6 +31,6 @@ Salida en `~/ARE-INGEST-REPORTS/ARE-F1.6-THEMATIC-<UTC>`:
 
 - Clasificación basada en rutas y nombres, no análisis semántico del contenido.
 - Los candidatos pueden pertenecer a varias categorías.
-- Rutas no rastreadas no se enumeran en repos Git; el modo fallback filesystem se usa solo si la ruta no es un repo Git.
+- Rutas rastreadas y archivos no rastreados (excluyendo archivos ignorados por Git) se enumeran en repos Git. Las rutas no rastreadas se marcan como `untracked` y no reciben hash de blob HEAD. El modo fallback filesystem se usa solo si la ruta no es un repo Git.
 - La categoría no implica calidad ni que un módulo esté vigente.
 - Se preserva todo; este macro no elimina nada.
