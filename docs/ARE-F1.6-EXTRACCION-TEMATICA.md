@@ -109,7 +109,7 @@ Campos mínimos previstos para CSV:
 No se elimina ni se sobrescribe ningún candidato por estar duplicado. La
 comparación de contenido y la deduplicación se realizan en fases posteriores.
 
-## Siguiente secuencia
+### Tratamiento de archivos no rastreados\n\nEl extractor incluye también archivos `untracked` de repos Git mediante `git ls-files --others --exclude-standard`. Estos registros no tienen SHA de blob HEAD; permanecen identificados como `untracked` y no se mezclan con evidencia rastreada. Los archivos ignorados por Git no se incorporan.\n\n## Siguiente secuencia
 
 1. Ejecutar F1.6 de solo lectura sobre las fuentes locales confirmadas.
 2. Separar candidatos por tema y detectar rutas multi-categoría.
